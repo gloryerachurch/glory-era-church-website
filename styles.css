@@ -171,3 +171,74 @@
  .site-menu>.menu-panel{top:calc(100% + 9px)!important;right:0!important;left:auto!important;width:min(340px,calc(100vw - 28px))!important;max-height:70vh!important;padding:9px!important}
  .site-menu>.menu-panel>a{min-height:43px!important}
 }
+
+
+/* FINAL MOBILE MENU FIX — single-column grouped accordion */
+.site-menu>.menu-panel{
+  display:block!important;
+  width:min(340px,calc(100vw - 28px))!important;
+  grid-template-columns:1fr!important;
+  padding:10px!important;
+}
+.site-menu>.menu-panel>.menu-group{
+  display:block!important;
+  width:100%!important;
+  border-top:1px solid #edf0f3!important;
+}
+.site-menu>.menu-panel>.menu-group>summary{
+  display:flex!important;
+  width:100%!important;
+  min-height:48px!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  padding:12px 13px!important;
+  list-style:none!important;
+  cursor:pointer!important;
+  color:#10213b!important;
+  font-size:14px!important;
+  line-height:1.35!important;
+  font-weight:850!important;
+}
+.site-menu>.menu-panel>.menu-group>summary::-webkit-details-marker{display:none!important}
+.site-menu>.menu-panel>.menu-group>summary::marker{content:""!important}
+.site-menu>.menu-panel>.menu-group>summary:after{content:"+"!important;color:#9b782d!important;font-size:19px!important;font-weight:500!important}
+.site-menu>.menu-panel>.menu-group[open]>summary:after{content:"−"!important}
+.site-menu>.menu-panel>.menu-group>.submenu{
+  display:block!important;
+  width:100%!important;
+  padding:0 0 8px 10px!important;
+}
+.site-menu>.menu-panel>.menu-group>.submenu>a{
+  display:flex!important;
+  width:100%!important;
+  min-height:39px!important;
+  align-items:center!important;
+  padding:9px 13px!important;
+  color:#526078!important;
+  font-size:12.5px!important;
+  line-height:1.4!important;
+  font-weight:650!important;
+  text-decoration:none!important;
+  white-space:normal!important;
+}
+.site-menu>.menu-panel>.menu-home{
+  display:flex!important;
+  width:100%!important;
+  min-height:44px!important;
+  align-items:center!important;
+  margin-bottom:7px!important;
+  padding:10px 13px!important;
+  background:#f7f1e2!important;
+  color:#89661e!important;
+  font-weight:850!important;
+  text-decoration:none!important;
+}
+@media(max-width:560px){
+  .site-header .nav{flex-direction:row!important;align-items:center!important}
+  .site-menu>.menu-panel{
+    width:min(340px,calc(100vw - 28px))!important;
+    max-height:72vh!important;
+    overflow-y:auto!important;
+    display:block!important;
+  }
+}
