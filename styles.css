@@ -12,3 +12,13 @@
 .pages-dropdown a{display:block;white-space:normal;padding:9px 12px;font-size:12px}
 .pages-dropdown a[aria-current=page]{background:#f7f1e2;color:#8b681e}
 @media(max-width:560px){.navlinks{display:flex;flex-wrap:wrap;overflow:visible;white-space:normal;padding:2px 0 8px}.navlinks>a,.pages-menu>summary{font-size:12px;padding:8px 10px}.pages-dropdown{left:0;right:auto;top:calc(100% + 4px);min-width:210px}}
+
+
+/* Reliable Pages dropdown: closed by default, vertical popover when opened */
+.pages-menu{position:relative!important;display:block!important;flex:0 0 auto!important}
+.pages-menu>summary{display:block!important;list-style:none!important;cursor:pointer}
+.pages-menu>summary::marker,.pages-menu>summary::-webkit-details-marker{content:"";display:none!important}
+.pages-menu:not([open])>.pages-dropdown{display:none!important}
+.pages-menu[open]>.pages-dropdown{display:grid!important;grid-template-columns:1fr!important;position:absolute!important;left:0!important;right:auto!important;top:calc(100% + 6px)!important;min-width:220px!important;max-width:min(280px, calc(100vw - 32px))!important;padding:8px!important;background:#fff!important;border:1px solid #dfe3e9!important;border-radius:8px!important;box-shadow:0 18px 40px rgba(10,25,48,.18)!important;z-index:999!important;gap:2px!important}
+.pages-menu>.pages-dropdown>a{display:block!important;width:100%!important;box-sizing:border-box!important;white-space:normal!important;padding:10px 12px!important;font-size:13px!important;text-decoration:none!important}
+@media(max-width:560px){.navlinks{overflow:visible!important;flex-wrap:wrap!important}.pages-menu[open]>.pages-dropdown{left:0!important;right:auto!important;top:calc(100% + 4px)!important}}
