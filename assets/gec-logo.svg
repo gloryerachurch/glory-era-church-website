@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title desc">
+<title id="title">Glory Era Church emblem</title><desc id="desc">A gold flame rising within a circular globe motif.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".45" stop-color="#d6a52e"/><stop offset="1" stop-color="#8f6414"/></linearGradient></defs>
+<circle cx="90" cy="90" r="78" fill="#101d35" stroke="url(#g)" stroke-width="5"/>
+<ellipse cx="90" cy="90" rx="57" ry="75" fill="none" stroke="url(#g)" stroke-width="2.5"/>
+<path d="M90 20C79 45 55 63 62 92c4 18 17 28 28 36 11-11 28-27 28-48 0-15-9-28-14-43-4 17-12 25-20 35 1-19 10-35 6-52Z" fill="url(#g)" stroke="#fff0a8" stroke-width="1.8"/>
+<path d="M90 52c-8 17-17 27-15 43 1 10 7 17 15 24 8-9 17-19 17-31 0-8-4-16-7-22-2 10-6 17-12 23 1-14 7-25 2-37Z" fill="#101d35" opacity=".55"/>
+<path d="M24 90h132M37 53c30 17 76 17 106 0M37 127c30-17 76-17 106 0" fill="none" stroke="url(#g)" stroke-width="2" opacity=".8"/>
+<path d="M90 145v12" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>
+</svg>
