@@ -7,3 +7,7 @@
 @media(max-width:900px){.nav{align-items:flex-start;flex-direction:column;gap:12px}.links{justify-content:flex-start;gap:10px 14px}.links a{font-size:12px}}
 @media(max-width:560px){.top{font-size:10px}.nav{padding:12px 18px}.brand{font-size:18px}.brand span{font-size:8px}.links{gap:8px 12px}.links a{font-size:11px}.hero{padding:60px 20px}.hero h1{letter-spacing:-.8px}.section{padding:44px 20px}.pagehero{padding:44px 20px}.card{padding:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+
+.brand{display:flex;align-items:center;gap:12px;white-space:normal}.brand-mark{width:54px;height:54px;object-fit:contain;flex:0 0 54px}.brand-copy{display:block}.brand-copy small{display:block;color:#99752d;font-size:9px;letter-spacing:2px;margin-top:5px;font-weight:800}.links a[aria-current=page]{color:#a77c25;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px}
+@media(max-width:560px){.brand-mark{width:46px;height:46px;flex-basis:46px}.brand-copy{font-size:16px}.brand-copy small{font-size:7px;letter-spacing:1.5px}}
