@@ -263,3 +263,14 @@
 .footer-connect .social-links svg{width:17px;height:17px}
 .footer-connect .social-links a:hover{background:rgba(242,217,142,.13);transform:translateY(-1px)}
 .footer-connect .social-links a:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+
+
+/* Correct sizing for the current footer markup */
+.footer-connect{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap;margin:14px auto 12px}
+.footer-review-link{display:inline-block!important;font-size:14px;font-weight:700;color:var(--gold2)!important;text-decoration:underline;white-space:nowrap}
+.footer-social-icons{display:inline-flex!important;align-items:center;justify-content:center;gap:8px}
+.footer-social-icon{display:inline-flex!important;align-items:center;justify-content:center;width:30px!important;height:30px!important;min-width:30px!important;padding:0!important;border:1px solid rgba(242,217,142,.65);border-radius:50%;color:var(--gold2)!important;text-decoration:none!important;line-height:1}
+.footer-social-icon svg{display:block!important;width:16px!important;height:16px!important;max-width:16px!important;max-height:16px!important;overflow:visible}
+.footer-social-icon svg path{fill:currentColor}
+.footer-social-icon:hover{background:rgba(242,217,142,.13);border-color:var(--gold2)}
+@media(max-width:380px){.footer-connect{gap:8px}.footer-social-icons{gap:5px}.footer-review-link{font-size:12px}.footer-social-icon{width:27px!important;height:27px!important;min-width:27px!important}}
