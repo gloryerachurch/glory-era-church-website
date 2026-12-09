@@ -253,3 +253,13 @@
 .social-links a:hover{background:rgba(242,217,142,.12);border-color:var(--gold2);transform:translateY(-2px)}
 .social-links a:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
 .footer-review{margin:10px 0 14px!important}
+
+
+/* Compact footer links: Google Reviews and social icons on one line */
+.footer-connect{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;margin:14px auto 12px}
+.footer-connect .footer-review{margin:0!important}
+.footer-connect .social-links{display:flex;align-items:center;justify-content:center;gap:9px}
+.footer-connect .social-links a{width:27px;height:27px;border:0;border-radius:50%;background:transparent;color:var(--gold2);padding:2px}
+.footer-connect .social-links svg{width:17px;height:17px}
+.footer-connect .social-links a:hover{background:rgba(242,217,142,.13);transform:translateY(-1px)}
+.footer-connect .social-links a:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
