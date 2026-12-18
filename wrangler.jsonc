@@ -7,5 +7,12 @@
     "not_found_handling": "404-page",
     "binding": "ASSETS"
   },
-  "main": "./worker.js"
+  "main": "./worker.js",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gec-website-submissions",
+      "database_id": "b1192858-121d-4f84-bc63-710283aaf099"
+    }
+  ]
 }
