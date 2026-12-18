@@ -1,4 +1,4 @@
-const ALLOWED_TYPES = new Set(["prayer_request", "department_application", "testimony", "membership"]);
+const ALLOWED_TYPES = new Set(["prayer_request", "department_application", "testimony", "membership", "booking_request"]);
 const json = (body, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 async function ensureTable(db) {
   await db.prepare(`
@@ -33,7 +33,8 @@ export default {
         const required = type === "prayer_request" ? ["name", "email", "prayer_request"] :
           type === "department_application" ? ["name", "phone", "email", "department", "skills"] :
           type === "testimony" ? ["name", "email", "category", "testimony", "review_consent"] :
-          ["name", "phone", "email", "country", "city_state", "membership_category"];
+          ["name", "phone", "email", "country", "city_state", "membership_category"] :
+          ["organiser", "contact_name", "phone", "email", "event_name", "event_type", "theme_and_role", "event_date", "event_time", "venue", "city_state", "country", "expected_attendance", "engagement_format", "accuracy_consent"];
         if (required.some(key => !String(payload[key] || "").trim())) return json({ ok: false, message: "Please complete all required fields." }, 400);
         try {
           await ensureTable(env.DB);
