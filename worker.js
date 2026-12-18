@@ -30,11 +30,14 @@ export default {
         const payload = body.data && typeof body.data === "object" && !Array.isArray(body.data) ? body.data : {};
         const serialized = JSON.stringify(payload);
         if (serialized.length < 10 || serialized.length > 20000) return json({ ok: false, message: "Please check your form and try again." }, 400);
-        const required = type === "prayer_request" ? ["name", "email", "prayer_request"] :
-          type === "department_application" ? ["name", "phone", "email", "department", "skills"] :
-          type === "testimony" ? ["name", "email", "category", "testimony", "review_consent"] :
-          ["name", "phone", "email", "country", "city_state", "membership_category"] :
-          ["organiser", "contact_name", "phone", "email", "event_name", "event_type", "theme_and_role", "event_date", "event_time", "venue", "city_state", "country", "expected_attendance", "engagement_format", "accuracy_consent"];
+        const requiredByType = {
+          prayer_request: ["name", "email", "prayer_request"],
+          department_application: ["name", "phone", "email", "department", "skills"],
+          testimony: ["name", "email", "category", "testimony", "review_consent"],
+          membership: ["name", "phone", "email", "country", "city_state", "membership_category"],
+          booking_request: ["organiser", "contact_name", "phone", "email", "event_name", "event_type", "theme_and_role", "event_date", "event_time", "venue", "city_state", "country", "expected_attendance", "engagement_format", "accuracy_consent"]
+        };
+        const required = requiredByType[type];
         if (required.some(key => !String(payload[key] || "").trim())) return json({ ok: false, message: "Please complete all required fields." }, 400);
         try {
           await ensureTable(env.DB);
