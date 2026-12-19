@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Share what God has done in your life through Glory Era Church. Testimonies are reviewed before publication."><meta name="theme-color" content="#0c1930"><meta property="og:site_name" content="Glory Era Church"><meta property="og:title" content="Share a Testimony | Glory Era Church"><meta property="og:description" content="Share what God has done in your life through Glory Era Church. Testimonies are reviewed before publication."><meta property="og:type" content="website"><title>Share a Testimony | Glory Era Church</title><link rel="icon" href="assets/gec-logo.png" type="image/png"><link rel="stylesheet" href="styles.css?v=20261208-1048-menu-refresh"><link rel="canonical" href="https://gloryerachurch.org.ng/testimony.html"></head><body><div class="topbar">TRANSFORMATION ARENA · OKADA TOWN · EDO STATE, NIGERIA</div><header class="site-header"><nav class="nav">
+  <a class="brand" href="index.html" aria-label="Glory Era Church home">
+    <img src="assets/gec-logo.png" alt="Glory Era Church emblem">
+    <span class="brand-name">GLORY ERA CHURCH<small>RAISING A TRANSFORMED PEOPLE</small></span>
+  </a>
+  <details class="site-menu">
+    <summary aria-label="Open navigation menu" title="Open navigation menu"><span class="hamburger" aria-hidden="true"></span></summary>
+    <div class="menu-panel">
+      <a class="menu-home" href="index.html">Home</a>
+      <details class="menu-group">
+        <summary>About Us</summary>
+        <div class="submenu">
+          <a href="about.html">About the Church</a>
+          <a href="statement-of-faith.html">Statement of Faith</a>
+          <a href="core-values.html">Core Values</a>
+          <a href="leadership.html">Leadership</a>
+        </div>
+      </details>
+      <details class="menu-group">
+        <summary>Ministries &amp; Training</summary>
+        <div class="submenu">
+          <a href="ministries.html">Ministries</a>
+          <a href="training.html">School of Spiritual Development and Ministry Training</a>
+        </div>
+      </details>
+      <details class="menu-group">
+        <summary>Worship &amp; Resources</summary>
+        <div class="submenu">
+          <a href="services.html">Services</a>
+          <a href="events.html">Events</a>
+          <a href="gallery.html">Church Gallery</a>
+          <a href="video-messages.html">Video Messages</a>
+        </div>
+      </details>
+      <details class="menu-group">
+        <summary>Connect With Us</summary>
+        <div class="submenu">
+          <a href="prayer.html">Prayer Requests</a>
+          <a href="connect.html">Departments &amp; Online Membership</a>
+          <a href="testimony.html">Share a Testimony</a>
+          <a href="giving.html">Giving</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </details>
+    </div>
+  </details>
+</nav></header><section class="pagehero"><div class="wrap"><div class="eyebrow">Give God the Glory</div><h1>Share Your Testimony</h1><p>Your testimony can encourage someone else to trust God.</p></div></section>
+<main class="section"><div class="wrap"><div class="card form-card"><h2>Testimony Submission Form</h2><p>Share what God has done. Every testimony will be reviewed by the church before any public sharing.</p>
+<form class="gec-submit-form" data-type="testimony">
+<label for="test-name">Your name</label><input id="test-name" name="name" autocomplete="name" required>
+<label for="test-email">Email address</label><input id="test-email" name="email" type="email" autocomplete="email" required>
+<label for="test-phone">Phone number (optional)</label><input id="test-phone" name="phone" type="tel">
+<label for="test-category">Testimony category</label><select id="test-category" name="category" required><option value="">Select category</option><option>Healing</option><option>Salvation</option><option>Financial breakthrough</option><option>Divine intervention</option><option>Family / Marriage</option><option>Career / Business</option><option>Answered prayer</option><option>Other</option></select>
+<label for="test-story">Your testimony</label><textarea id="test-story" name="testimony" required></textarea>
+<label class="consent"><input type="checkbox" name="review_consent" value="yes" required> I confirm that the church may review this testimony and contact me about it.</label>
+<label class="consent"><input type="checkbox" name="publish_consent" value="yes"> I give permission for the church to publish my testimony after review. (Optional)</label>
+<label class="consent"><input type="checkbox" name="publish_name_consent" value="yes"> I give permission for my name to appear with the testimony. (Optional)</label>
+<div class="form-honeypot" aria-hidden="true"><label for="test-website">Leave blank</label><input id="test-website" name="website" tabindex="-1" autocomplete="off"></div>
+<button class="btn" type="submit">Submit Testimony</button><p class="notice form-status" role="status" aria-live="polite"></p></form></div></div></main>
+<script>
+document.querySelectorAll(".gec-submit-form").forEach(form => form.addEventListener("submit", async event => {
+ event.preventDefault(); const button=form.querySelector('button[type="submit"]'), status=form.querySelector(".form-status");
+ button.disabled=true; status.textContent="Submitting securely...";
+ const values=Object.fromEntries(new FormData(form).entries());
+ try { const response=await fetch("/api/submissions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:form.dataset.type,data:values,website:values.website})});
+ const result=await response.json(); if(!response.ok||!result.ok) throw new Error(result.message||"Submission failed");
+ form.reset(); status.textContent="Thank you. Your testimony has been received for church review."; }
+ catch(error) { status.textContent="We could not submit your testimony. Please try again later or email info@gloryerachurch.org.ng."; }
+ finally { button.disabled=false; }
+}));
+</script>
+<section class="address"><div class="wrap"><h2>Worship with us</h2><p><strong>Transformation Arena</strong>, Opposite DSS District Office, Along Aibuedefe Street, Mission Road, Okada Town, Edo State, Nigeria.</p><p>Email: <a href="mailto:info@gloryerachurch.org.ng">info@gloryerachurch.org.ng</a></p></div></section><footer class="footer"><div class="wrap"><strong>GLORY ERA CHURCH</strong><p>Raising A Transformed People.</p><div class="footer-connect"><div class="footer-review"><a href="https://g.page/r/CYI6GuSPISYMEBM/review" target="_blank" rel="noopener">Google Reviews</a></div> <div class="social-links"><a href="https://youtube.com/@pbello675?si=2cMTCyClGNFIGGdk" target="_blank" rel="noopener noreferrer" aria-label="Glory Era Church on YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12s0 3.8.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12s0-3.8-.5-5.8ZM9.6 15.8V8.2L16 12z"/></svg></a><a href="https://www.facebook.com/share/1cv11fpfqy/" target="_blank" rel="noopener noreferrer" aria-label="Glory Era Church on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21z"/></svg></a><a href="https://whatsapp.com/channel/0029VbDFCv03mFY9gBYRoh2o" target="_blank" rel="noopener noreferrer" aria-label="Glory Era Church WhatsApp Channel" title="WhatsApp Channel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.5 4.1 1.6 5.9L0 24l6.5-1.7a11.8 11.8 0 0 0 5.6 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4ZM12.2 21.7h-.1c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-3.9 1 1-3.8-.3-.4a9.8 9.8 0 0 1-1.5-5.2c0-5.4 4.4-9.8 9.9-9.8 2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.4-4.4 9.8-9.8 9.8Zm5.4-7.3c-.3-.2-1.7-.9-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.5Z"/></svg></a></div></div><small>© 2026 Glory Era Church. All rights reserved.</small></div></footer><script src="assets/navigation.js?v=20261211" defer></script></body></html>

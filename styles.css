@@ -274,3 +274,13 @@
 .footer-social-icon svg path{fill:currentColor}
 .footer-social-icon:hover{background:rgba(242,217,142,.13);border-color:var(--gold2)}
 @media(max-width:380px){.footer-connect{gap:8px}.footer-social-icons{gap:5px}.footer-review-link{font-size:12px}.footer-social-icon{width:27px!important;height:27px!important;min-width:27px!important}}
+
+/* Online form layout and spam trap */
+.form-honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.form-card form label{display:block;margin:14px 0 6px;font-weight:600}
+.form-card form input:not([type=checkbox]),.form-card form select,.form-card form textarea{display:block;width:100%;max-width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd2dc;border-radius:7px;background:#fff;color:#172033;font:inherit}
+.form-card form textarea{min-height:130px;resize:vertical}
+.form-card form .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:16px 0}
+.form-card form .consent input{margin-top:4px;flex:0 0 auto}
+.form-card form button:disabled{opacity:.65;cursor:wait}
+.form-card .form-status{min-height:1.4em;margin-top:12px}

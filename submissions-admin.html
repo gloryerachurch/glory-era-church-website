@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c1930"><title>GEC Submissions | Private Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#18243a;font:15px/1.55 system-ui,Arial,sans-serif}header{background:#0c1930;color:white;padding:24px 16px;border-bottom:4px solid #c9a34a}.wrap{max-width:960px;margin:auto;padding:0 14px}main{padding:22px 0}.panel,.item{background:white;border:1px solid #e2e6ed;border-radius:12px;padding:16px;margin-bottom:14px}h1{font-size:24px;margin:0}h2{font-size:19px;margin:0 0 10px}label{display:block;font-weight:650;margin:10px 0 5px}input,select{width:100%;padding:11px;border:1px solid #cbd2dc;border-radius:7px;font:inherit}button{border:0;border-radius:7px;background:#0c1930;color:white;padding:10px 13px;font:inherit;font-weight:650;margin:7px 6px 0 0}button.alt{background:#87651f}button:disabled{opacity:.5}.muted{color:#667085;font-size:13px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar select{max-width:240px}.meta{font-size:12px;color:#667085}.payload{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f8fa;padding:10px;border-radius:7px;margin:10px 0}.status{font-weight:700;color:#87651f}.hide{display:none!important}
+</style></head><body><header><div class="wrap"><h1>Glory Era Church — Submission Review</h1><div class="muted" style="color:#e0e5ee">Private administration area · Raising A Transformed People.</div></div></header>
+<main class="wrap">
+<section class="panel" id="login"><h2>Administrator sign-in</h2><p class="muted">Enter the ADMIN_TOKEN configured as a Cloudflare Worker secret. This page does not store the token after you leave or refresh.</p><label for="token">Administrator token</label><input id="token" type="password" autocomplete="current-password"><button id="load">Sign in and load submissions</button><p id="login-msg" role="status" class="muted"></p></section>
+<section id="dashboard" class="hide"><div class="panel"><h2>Submissions</h2><p class="muted">Review incoming prayer requests, department applications, testimonies, e-membership registrations and Pastor Prosper booking invitations. Treat personal information as confidential.</p><div class="toolbar"><select id="filter"><option value="">All submission types</option><option value="prayer_request">Prayer requests</option><option value="department_application">Department applications</option><option value="testimony">Testimonies</option><option value="membership">E-membership</option><option value="booking_request">Pastor booking invitations</option></select><button id="refresh">Refresh</button><button id="logout" class="alt">Sign out</button></div><p id="summary" class="muted" role="status"></p></div><div id="items"></div></section>
+</main>
+<script>
+let adminToken="";
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"");
+function showMessage(message){$("login-msg").textContent=message;}
+async function api(path,options={}){return fetch(path,{...options,headers:{...(options.headers||{}),Authorization:"Bearer "+adminToken,"Content-Type":"application/json"}});}
+function render(rows){
+ const filter=$("filter").value; const selected=rows.filter(row=>!filter||row.type===filter); $("summary").textContent=selected.length+" submission(s) shown. Latest 200 records maximum.";
+ const container=$("items");container.replaceChildren();
+ selected.forEach(row=>{
+  const card=document.createElement("article");card.className="item";
+  const heading=document.createElement("h2");heading.textContent=row.type.replaceAll("_"," ").replace(/\b\w/g,x=>x.toUpperCase())+" #"+row.id;card.append(heading);
+  const meta=document.createElement("div");meta.className="meta";meta.textContent="Received: "+row.created_at+" · Status: "+row.status;card.append(meta);
+  let data={};try{data=JSON.parse(row.payload)}catch{}
+  const details=document.createElement("div");details.className="payload";
+  details.textContent=Object.entries(data).filter(([k])=>k!=="website").map(([k,v])=>k.replaceAll("_"," ")+": "+v).join("\n");card.append(details);
+  const controls=document.createElement("div");controls.className="toolbar";
+  const select=document.createElement("select");["new","reviewed","published","archived"].forEach(s=>{const opt=document.createElement("option");opt.value=s;opt.textContent=s[0].toUpperCase()+s.slice(1);if(row.status===s)opt.selected=true;select.append(opt)});
+  const save=document.createElement("button");save.textContent="Update status";save.addEventListener("click",async()=>{save.disabled=true;try{const res=await api("/api/admin/submissions/"+row.id,{method:"PATCH",body:JSON.stringify({status:select.value})});const result=await res.json();if(!res.ok||!result.ok)throw Error(result.message||"Update failed");await loadRows()}catch(e){alert(e.message)}finally{save.disabled=false}});
+  controls.append(select,save);card.append(controls);container.append(card);
+ });
+ if(!selected.length){const p=document.createElement("p");p.className="panel muted";p.textContent="No submissions found.";container.append(p)}
+}
+let rows=[];
+async function loadRows(){const res=await api("/api/admin/submissions");const result=await res.json();if(!res.ok||!result.ok)throw Error(result.message||"Could not load submissions");rows=result.submissions||[];render(rows);$("login").classList.add("hide");$("dashboard").classList.remove("hide")}
+$("load").addEventListener("click",async()=>{adminToken=$("token").value.trim();if(!adminToken){showMessage("Enter the administrator token.");return}showMessage("Checking access...");try{await loadRows()}catch(e){adminToken="";showMessage(e.message)}});
+$("refresh").addEventListener("click",async()=>{try{await loadRows()}catch(e){alert(e.message)}});
+$("filter").addEventListener("change",()=>render(rows));
+$("logout").addEventListener("click",()=>{adminToken="";rows=[];$("token").value="";$("dashboard").classList.add("hide");$("login").classList.remove("hide");showMessage("Signed out.")});
+</script></body></html>
