@@ -1,15 +1,20 @@
-/* Glory Era Church — close the mobile navigation after navigation and browser history changes. */
+/* Glory Era Church — always reset mobile navigation after browser history restoration. */
 (() => {
   const closeMenus = () => {
-    document.querySelectorAll('.site-menu[open]').forEach((menu) => {
+    document.querySelectorAll('details.site-menu, details.menu-group').forEach((menu) => {
+      menu.open = false;
       menu.removeAttribute('open');
-      menu.querySelectorAll('.menu-group[open]').forEach((group) => group.removeAttribute('open'));
     });
   };
+
+  // Close immediately on browser back/forward restoration, including BFCache restores.
+  window.addEventListener('pageshow', closeMenus, true);
+  window.addEventListener('popstate', closeMenus, true);
+  window.addEventListener('hashchange', closeMenus, true);
+  window.addEventListener('pagehide', closeMenus, true);
+
+  // Also close when a visitor follows any navigation link.
   document.addEventListener('click', (event) => {
-    if (event.target.closest('.site-menu .menu-panel a')) closeMenus();
-  });
-  window.addEventListener('pageshow', closeMenus);
-  window.addEventListener('popstate', closeMenus);
-  window.addEventListener('hashchange', closeMenus);
+    if (event.target.closest('.site-menu a')) closeMenus();
+  }, true);
 })();
